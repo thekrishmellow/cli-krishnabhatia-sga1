@@ -1,0 +1,80 @@
+Storage Health Assessment Report
+
+========================================
+1. Available Storage Devices
+========================================
+
+Command:
+lsblk
+
+Output:
+Command not available on macOS (zsh: command not found: lsblk).
+Used df -h and df -i for storage assessment instead.
+
+Observation:
+The lsblk command lists all available storage devices, partitions, their sizes, and mount points.
+
+========================================
+2. Mounted File Systems
+========================================
+
+Command:
+df -h
+
+Output:
+Filesystem        Size   Used  Avail Capacity iused ifree %iused Mounted on
+/dev/disk3s1s1   460Gi   16Gi  117Gi    12%   458k 1.2G    0%    /
+devfs            200Ki  200Ki    0Bi   100%    692    0  100%    /dev
+/dev/disk3s6     460Gi  2.0Gi  117Gi     2%      2 1.2G    0%    /System/Volumes/VM
+/dev/disk3s2     460Gi   17Gi  117Gi    13%   2.2k 1.2G    0%    /System/Volumes/Preboot
+/dev/disk3s4     460Gi  797Mi  117Gi     1%    490 1.2G    0%    /System/Volumes/Update
+/dev/disk3s5     460Gi  306Gi  117Gi    73%   2.5M 1.2G    0%    /System/Volumes/Data
+/dev/disk2s1     5.0Gi  2.2Gi  2.8Gi    44%     69  30M    0%    /System/Volumes/Update/SFR/mnt1
+
+Observation:
+The df -h command displays mounted file systems and their disk usage in a human-readable format.
+
+========================================
+3. Disk Usage Statistics
+========================================
+
+Command:
+df -h
+
+Observation:
+The system currently has sufficient available storage for normal operation. The usage percentage helps determine whether additional storage may be required.
+
+========================================
+4. Inode Utilization
+========================================
+
+Command:
+df -i
+
+Output:
+Filesystem      512-blocks     Used Available Capacity iused ifree %iused Mounted on
+/dev/disk3s1s1   965595304 32653872 244655128   12% 458116 1223275640 0% /
+devfs                  400      400         0 100%    692          0 100% /dev
+/dev/disk3s6     965595304  4194480 244655128    2%      2 1223275640 0% /System/Volumes/VM
+/dev/disk3s2     965595304 35149136 244655128   13%   2207 1223275640 0% /System/Volumes/Preboot
+/dev/disk3s4     965595304  1632800 244655128    1%    490 1223275640 0% /System/Volumes/Update
+/dev/disk3s5     965595304 641786064 244655128  73% 2543349 1223275640 0% /System/Volumes/Data
+
+Observation:
+The inode statistics show the number of files that can still be created. Low inode usage indicates the system can accommodate many additional files.
+
+========================================
+5. Storage Health Observations
+========================================
+
+The storage devices are properly mounted and accessible. Disk utilization is within acceptable limits. Inode usage is also low, indicating no immediate storage concerns.
+
+========================================
+6. Recommendations
+========================================
+
+• Regularly monitor disk usage using df -h.
+• Remove unnecessary files and logs.
+• Archive old project data periodically.
+• Monitor inode utilization in systems with many small files.
+• Expand storage capacity if disk usage consistently exceeds 80%.

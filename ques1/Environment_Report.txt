@@ -1,0 +1,73 @@
+Linux Environment Verification Report
+
+1. Username and Groups
+
+Command:
+
+    id
+
+Output:
+
+    uid=501(krishnabhatia) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),701(com.apple.sharepoint.group.1),33(_appstore),98(_lpadmin),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae)
+
+Observation: The id command displays the logged-in macOS user’s UID,
+primary group, and all associated groups.
+
+------------------------------------------------------------------------
+
+2. Current Shell
+
+Command:
+
+    echo $SHELL
+
+Output:
+
+    /bin/zsh
+
+Observation: The current shell is Zsh, which is the default shell on
+modern macOS systems.
+
+------------------------------------------------------------------------
+
+3. Current Working Directory
+
+Command:
+
+    pwd
+
+Output:
+
+    /Users/krishnabhatia
+
+Observation: The current working directory is the user’s home directory.
+
+------------------------------------------------------------------------
+
+4. Files and Directories
+
+Command:
+
+    ls -la
+
+Output:
+
+    Displayed the contents of /Users/krishnabhatia, including hidden files (.gitconfig, .zshrc, .config, etc.), project folders, permissions, ownership, and timestamps.
+
+Observation: The ls -la command lists all files (including hidden
+files), directories, permissions, ownership, and modification dates.
+
+------------------------------------------------------------------------
+
+5. Network Connectivity
+
+Command:
+
+    ping -c 4 google.com
+
+Output:
+
+    4 packets transmitted, 4 packets received, 0.0% packet loss
+    round-trip min/avg/max/stddev = 69.756/113.018/144.834/28.770 ms
+
+Observation: The successful ping confirms active internet connectivity.

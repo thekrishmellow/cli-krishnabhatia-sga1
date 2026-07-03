@@ -1,0 +1,82 @@
+File Access and I/O Investigation Report
+
+========================================
+1. Open Files Identified
+========================================
+
+Command:
+lsof logfile.txt
+
+Output:
+No output was produced because no process had logfile.txt open when the command was executed.
+
+Observation:
+The lsof command lists processes currently using a file. Since nothing was returned, logfile.txt was not open by any running process.
+
+========================================
+2. File Descriptor Observations
+========================================
+
+Command:
+ls -l /proc/$$/fd
+
+Output:
+ls: /proc/37864/fd: No such file or directory
+
+Observation:
+This command works on Linux but not on macOS because macOS does not provide the /proc filesystem. File descriptors still exist, but they must be inspected using other macOS-specific tools.
+
+========================================
+3. Output Redirection
+========================================
+
+Command:
+echo "Linux File I/O Investigation" > output.txt
+cat output.txt
+
+Output:
+Linux File I/O Investigation
+
+Observation:
+The > operator redirects standard output into output.txt. If the file does not exist, it is created. If it exists, its contents are overwritten.
+
+========================================
+4. Error Redirection
+========================================
+
+Command:
+ls nonexistentfile 2> error.txt
+cat error.txt
+
+Output:
+ls: nonexistentfile: No such file or directory
+
+Observation:
+The 2> operator redirects standard error into a file. This helps separate error messages from normal program output.
+
+========================================
+5. Resource Limits
+========================================
+
+Command:
+ulimit -a
+
+Output:
+-t: cpu time (seconds) unlimited
+-f: file size (blocks) unlimited
+-d: data seg size (kbytes) unlimited
+-s: stack size (kbytes) 8176
+-c: core file size (blocks) 0
+-v: address space (kbytes) unlimited
+-l: locked-in-memory size (kbytes) unlimited
+-u: processes 2666
+-n: file descriptors 256
+
+Observation:
+The current shell allows a maximum of 256 open file descriptors. Other limits such as CPU time and file size are unlimited.
+
+========================================
+6. How Linux/Unix Manages File I/O
+========================================
+
+Linux/Unix systems manage file I/O using file descriptors. Descriptor 0 is standard input, 1 is standard output, and 2 is standard error. Commands such as > and 2> redirect these streams to files, making logging and debugging easier. On macOS, /proc is unavailable, so some Linux-specific inspection commands do not work.

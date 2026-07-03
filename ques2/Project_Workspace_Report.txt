@@ -1,0 +1,85 @@
+Project Workspace Report
+
+========================================
+1. Directory Structure Created
+========================================
+
+Project_Workspace
+├── Documents
+│   └── project_plan.txt
+├── Source_Code
+│   └── main.py
+└── Reports
+    └── progress_report.txt
+
+Observation:
+A secure project workspace was created with separate directories for documents, source code, and reports. This organization makes project files easier to manage.
+
+========================================
+2. File Permissions Before Modification
+========================================
+
+Command:
+ls -l
+
+Output:
+total 0
+drwxr-x---  3 krishnabhatia  staff  96  3 Jul 21:49 Documents
+drwxr-x---  3 krishnabhatia  staff  96  3 Jul 21:49 Reports
+drwxr-x---  3 krishnabhatia  staff  96  3 Jul 21:49 Source_Code
+
+Observation:
+The default permissions were initially rwxr-xr-x (755). After modification, the directories were updated to rwxr-x--- (750), giving full access to the owner, read/execute access to the group, and no access to others.
+
+========================================
+3. File Permissions After Modification
+========================================
+
+Command:
+ls -l
+
+Output:
+Directories:
+drwxr-x---  3 krishnabhatia  staff  96  3 Jul 21:49 Documents
+drwxr-x---  3 krishnabhatia  staff  96  3 Jul 21:49 Reports
+drwxr-x---  3 krishnabhatia  staff  96  3 Jul 21:49 Source_Code
+
+Files:
+-rw-r-----  1 krishnabhatia  staff  0  3 Jul 21:49 project_plan.txt
+-rw-r-----  1 krishnabhatia  staff  0  3 Jul 21:49 main.py
+-rw-r-----  1 krishnabhatia  staff  0  3 Jul 21:49 progress_report.txt
+
+Observation:
+Permissions were changed using chmod. The owner has read/write access, the group has read-only access, and others have no access.
+
+========================================
+4. Ownership Details
+========================================
+
+Command:
+ls -ld .
+
+Output:
+drwxr-xr-x  5 krishnabhatia  staff  160  3 Jul 21:49 .
+
+Observation:
+The workspace is owned by the current user (krishnabhatia), and the group ownership is staff.
+
+========================================
+5. Umask Value
+========================================
+
+Command:
+umask
+
+Output:
+022
+
+Observation:
+The umask value determines the default permissions assigned to newly created files and directories.
+
+========================================
+6. How Permissions Protect Project Data
+========================================
+
+Linux permissions restrict unauthorized access to project files. By giving full permissions only to the owner and limited permissions to the group while denying access to others, confidential project data remains protected. This reduces the risk of accidental modification or deletion by unauthorized users.

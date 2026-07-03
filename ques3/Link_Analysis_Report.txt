@@ -1,0 +1,70 @@
+Link Analysis Report
+
+========================================
+1. Inode Numbers
+========================================
+
+Command:
+ls -li
+
+Output:
+total 16
+35822196 -rw-r--r--  2 krishnabhatia  staff  50  3 Jul 21:54 hardlink.txt
+35822196 -rw-r--r--  2 krishnabhatia  staff  50  3 Jul 21:54 original.txt
+35822444 lrwxr-xr-x  1 krishnabhatia  staff  12  3 Jul 21:55 softlink.txt -> original.txt
+
+Observation:
+The original file and hard link have the same inode number, indicating that they refer to the same file on disk. The symbolic link has a different inode because it is a separate file that stores the path to the original file.
+
+========================================
+2. Comparison Between Hard Link and Symbolic Link
+========================================
+
+Hard Link:
+- Shares the same inode as the original file.
+- Continues to work even if the original filename is deleted.
+- Cannot normally span different file systems.
+
+Symbolic Link:
+- Has its own inode.
+- Stores the pathname of the original file.
+- Becomes broken if the original file is deleted.
+- Can point to files on different file systems.
+
+========================================
+3. Effect of Deleting the Original File
+========================================
+
+Command:
+rm original.txt
+
+Observation:
+After deleting the original file, the hard link continued to provide access to the file contents because it references the same inode. The symbolic link became invalid because it pointed to a filename that no longer existed.
+
+========================================
+4. Metadata Collected
+========================================
+
+Command:
+stat original.txt
+stat hardlink.txt
+stat softlink.txt
+
+Output:
+stat original.txt
+16777232 35822196 -rw-r--r-- 2 krishnabhatia staff 0 50 "Jul 3 21:55:09 2026" "Jul 3 21:54:51 2026" "Jul 3 21:55:07 2026" "Jul 3 21:54:51 2026" 4096 8 0 original.txt
+
+stat hardlink.txt
+16777232 35822196 -rw-r--r-- 2 krishnabhatia staff 0 50 "Jul 3 21:55:09 2026" "Jul 3 21:54:51 2026" "Jul 3 21:55:07 2026" "Jul 3 21:54:51 2026" 4096 8 0 hardlink.txt
+
+stat softlink.txt
+16777232 35822444 lrwxr-xr-x 1 krishnabhatia staff 0 12 "Jul 3 21:55:29 2026" "Jul 3 21:55:29 2026" "Jul 3 21:55:29 2026" "Jul 3 21:55:29 2026" 4096 0 0 softlink.txt
+
+Observation:
+The metadata includes inode number, permissions, ownership, timestamps, file size, and link count. The hard link shared metadata with the original file, while the symbolic link had separate metadata.
+
+========================================
+5. Conclusion
+========================================
+
+This experiment demonstrated the difference between hard links and symbolic links. Hard links reference the same inode and remain usable after the original filename is deleted. Symbolic links store only the path to the original file and become broken if the target file is removed.
